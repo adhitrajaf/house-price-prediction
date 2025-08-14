@@ -1,0 +1,58 @@
+version: "3.8"
+
+services:
+  # FastAPI Application
+  house-price-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: house-price-api
+    volumes:
+      - ./models:/app/models
+      - ./logs:/app/logs
+      - ./artifacts:/app/artifacts
+      - ./mlflow.db:/app/mlflow.db
+    environment:
+      - PYTHONPATH=/app
+    networks:
+      - house-price-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # MLflow Tracking Server
+  mlflow-server:
+    build:
+      context: .
+      dockerfile: mlflow.Dockerfile # <-- MENGGUNAKAN DOCKERFILE BARU
+    container_name: mlflow-server
+    volumes:
+      - ./mlflow.db:/app/mlflow.db
+      - ./mlruns:/app/mlruns
+    working_dir: /app
+    networks:
+      - house-price-network
+    restart: unless-stopped
+
+  # Nginx reverse proxy
+  nginx:
+    image: nginx:alpine
+    container_name: nginx-proxy
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - house-price-api
+      - mlflow-server
+    networks:
+      - house-price-network
+    restart: unless-stopped
+
+networks:
+  house-price-network:
+    driver: bridge

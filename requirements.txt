@@ -1,0 +1,50 @@
+# Core ML Libraries
+numpy==1.24.3
+pandas==2.0.3
+scikit-learn==1.3.0
+xgboost==1.7.6
+
+# MLflow for experiment tracking
+mlflow==2.7.1
+
+# FastAPI and related
+fastapi==0.103.1
+uvicorn[standard]==0.23.2
+pydantic==2.3.0
+python-multipart==0.0.6
+
+# Data processing
+joblib==1.3.2
+PyYAML==6.0.1
+
+# HTTP client for health checks
+httpx==0.24.1
+requests==2.31.0
+
+# Development and testing
+pytest==7.4.2
+pytest-asyncio==0.21.1
+pytest-cov==4.1.0
+black==23.7.0
+flake8==6.0.0
+isort==5.12.0
+
+# Logging and monitoring
+python-json-logger==2.0.7
+
+# Optional: Jupyter for notebooks
+jupyter==1.0.0
+matplotlib==3.7.2
+seaborn==0.12.2
+plotly==5.16.1
+
+# Optional: Additional ML libraries
+lightgbm==4.1.0
+catboost==1.2.2
+
+# Security
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+
+# Environment management
+python-dotenv==1.0.0
